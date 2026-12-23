@@ -273,6 +273,11 @@ def sty(rules):
 def load(path):
     r = json.loads(Path(path).read_text('utf-8')); miss = [x for x in ROLES if x not in r['roles']]
     if miss: sys.exit(f'в {path} нет ролей: {", ".join(miss)}')
+    # значения попадают в .sty, поэтому команд TeX в них быть не должно
+    for x in [v['font'] for v in r['roles'].values()]:
+        if not re.fullmatch(r'[\w .-]{1,64}', x): sys.exit(f'в {path} недопустимое имя шрифта: {x!r}')
+    for x in [r['name'], *(v for v in r['text'].values() if isinstance(v, str))]:
+        if re.search(r'[\\{}%#$&^_~\n\r]', x): sys.exit(f'в {path} недопустимые знаки: {x!r}')
     return r
 
 

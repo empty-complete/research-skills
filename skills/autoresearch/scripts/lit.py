@@ -1,12 +1,14 @@
 """Инструменты авторесерча. Папка обзора: library/<key>.json, pdf/<key>.pdf, briefs/<key>.md, library.ris.
   search DIR "запрос" [--n 25]     OpenAlex -> DIR/candidates.jsonl
   snow DIR DOI [--n 50]            список литературы и цитирующие работы -> candidates.jsonl
+  seen DIR ["кристалл"]            отмечает в candidates.jsonl уже просмотренное (карточки прошлых обзоров и amemo), печатает только новое
   verify DIR                       сверка каждой записи library/ с Crossref по DOI
   mark DIR                         выделяет цитаты в копии PDF (marked/), пишет, каких цитат в PDF нет
   ris DIR                          marked/library.ris: метаданные, бриф в заметке, ссылка на PDF с выделениями
   zotero DIR "коллекция"           записи, краткий бриф одной заметкой и PDF с выделениями сразу в открытый Zotero; коллекция уже должна быть
   digest LITERATURE                брифы всех обзоров проекта одним файлом LITERATURE/БРИФЫ.md; ошибка, если у прочитанной работы нет поля short
 Ключ OpenAlex берётся из переменной OPENALEX_API_KEY, если она есть. Адрес почты никуда не передаётся.
+seen читает amemo на этом компьютере: AMEMO_URL, по умолчанию http://127.0.0.1:8767; кристалл – аргумент или AMEMO_CRYSTAL.
 """
 import argparse,difflib,json,os,re,sys,time,urllib.error,urllib.parse,urllib.request
 from pathlib import Path
@@ -52,6 +54,41 @@ def snow(d,a):
 def lib(d):
     for f in sorted((d/'library').glob('*.json')): yield f,json.loads(f.read_text('utf-8'))
 norm=lambda s:re.sub(r'\W+',' ',(s or '').lower()).strip()
+def seen(d,a):
+    """Прошлое = карточки library/ всех обзоров проекта, кроме этого, и записи document кристалла."""
+    from concurrent.futures import ThreadPoolExecutor
+    D={};T={}
+    def known(doi,title,where):
+        if doi: D.setdefault(doi.lower(),where)
+        if len(norm(title))>15: T.setdefault(norm(title),where)
+    for f in d.resolve().parent.glob('**/library/*.json'):
+        if d.resolve() not in f.parents: r=json.loads(f.read_text('utf-8')); known(r.get('doi'),r.get('title'),'обзор '+f.stem)
+    n=len(D); base=os.environ.get('AMEMO_URL','http://127.0.0.1:8767')+'/api/v1/'; name=a.arg or os.environ.get('AMEMO_CRYSTAL')
+    try:
+        def am(p):
+            with urllib.request.urlopen(base+p,timeout=20) as r: return json.load(r)
+        C=[c for c in am('crystals')['crystals'] if not name or c['name'].lower()==name.lower()]
+        if not C: sys.exit(f'в amemo нет кристалла «{name}»')
+        R=[]
+        for c in C:
+            cur=''
+            while cur is not None:
+                p=am('records?kind=document&limit=200&crystal='+c['id']+(('&cursor='+urllib.parse.quote(cur)) if cur else '')); R+=p['items']; cur=p.get('next_cursor')
+        with ThreadPoolExecutor(8) as ex: F=list(ex.map(lambda x:am('records/'+x['ref'])['payload'],R))
+        for p in F:
+            lab=' '.join(p['label'].values())
+            for x in p.get('codes',[]): 
+                if x.startswith('10.'): known(x,'','amemo: '+lab)
+            known('',lab.split('. ',1)[-1],'amemo: '+lab)
+        print(f'amemo: работ {len(R)}')
+    except urllib.error.URLError as e: print('ВНИМАНИЕ: amemo недоступна, сверка только с карточками:',e)
+    f=d/'candidates.jsonl'; rows=[json.loads(l) for l in f.read_text('utf-8').splitlines()]; new=[]
+    for r in rows:
+        t=norm(r['title']); r['seen']=D.get(r['doi']) or T.get(t) or next((w for k,w in T.items() if len(k)>35 and t.startswith(k)),None)
+        if not r['seen']: new.append(r)
+    f.write_text(''.join(json.dumps(r,ensure_ascii=False)+'\n' for r in rows),'utf-8')
+    print(f'найдено {len(rows)}, уже просмотрено {len(rows)-len(new)}, новых {len(new)}')
+    for r in new: print(r['year'],r['cited'],r['doi'] or '-',r['title'][:110],sep=' | ')
 def verify(d,a):
     bad=0
     for f,r in lib(d):
@@ -157,5 +194,5 @@ def zotero(d,a):
         if pdf.exists(): post('saveAttachment?sessionID='+sid,pdf.read_bytes(),'application/pdf',**{'X-Metadata':json.dumps(dict(sessionID=sid,parentItemID=f.stem,title='PDF с выделениями',url=it.get('url','')))})
         print(f.stem,'отправлен','с PDF' if pdf.exists() else 'без PDF',f'заметок {len(N)}')
 if __name__=='__main__':
-    p=argparse.ArgumentParser(); p.add_argument('cmd',choices=['search','snow','verify','mark','ris','zotero','digest']); p.add_argument('dir',type=Path); p.add_argument('arg',nargs='?'); p.add_argument('--n',type=int,default=25)
+    p=argparse.ArgumentParser(); p.add_argument('cmd',choices=['search','snow','seen','verify','mark','ris','zotero','digest']); p.add_argument('dir',type=Path); p.add_argument('arg',nargs='?'); p.add_argument('--n',type=int,default=25)
     a=p.parse_args(); a.dir.mkdir(parents=True,exist_ok=True); globals()[a.cmd](a.dir,a)

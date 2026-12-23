@@ -6,7 +6,7 @@ python build_docx.py ПАПКА_СТАТЬИ --journal ПАПКА_ЖУРНАЛА
 Формулы остаются формулами Word (OMML), номера, подписи и ссылки расставляет скрипт.
 Для --pdf нужен установленный Word.
 """
-import argparse, copy, json, re, subprocess, sys, tempfile
+import argparse, copy, json, os, re, subprocess, sys, tempfile
 from pathlib import Path
 import pypandoc
 from docx import Document
@@ -60,7 +60,7 @@ def prepare(src, folder, T):
             for g in re.finditer(r'\\includegraphics(\[[^]]*\])?\{([^}]+)\}', inner):
                 p = Path(g[2])
                 if p.suffix.lower() not in ('.png', '.jpg', '.jpeg', '.emf'): p = p.with_suffix('.png')
-                if not (folder / p).exists(): sys.exit(f'нет рисунка {folder / p} (для Word нужен PNG)')
+                if not tex.inside(folder, p).exists(): sys.exit(f'нет рисунка {folder / p} (для Word нужен PNG)')
                 w = re.search(r'width=([\d.]*)\\(?:text|line)width', g[1] or '')
                 cm = 16 * float(w[1] or 1) if w else 12
                 pics.append(f'@@PIC@@\\includegraphics[width={cm:.1f}cm]{{{p.as_posix()}}}')
@@ -145,6 +145,8 @@ def main():
     refs_en = tex.bibitems(en.read_text('utf-8')) if en.exists() else {}
     if (miss := [k for k in order if k not in refs]): sys.exit(f'нет в refs.tex: {miss}')
     out = (a.out or folder / 'build' / 'paper.docx').resolve(); out.parent.mkdir(parents=True, exist_ok=True)
+    if (bad := re.search(r'\\(input|include|subfile|import|lstinputlisting|verbatiminput|InputIfFileExists)\b', s)): sys.exit(f'команда читает файл с диска, для Word не поддержана: {bad[0]}')
+    for g in re.finditer(r'\\includegraphics\*?\s*(?:\[[^]]*\])?\s*\{([^}]*)\}', s): tex.inside(folder, g[1])
     pypandoc.convert_text(s, 'docx', format='latex', outputfile=str(out), extra_args=[f'--resource-path={folder}'])
     d = Document(out); body = d.element.body; first = body[0]; journal.apply_styles(d, rules)
     def role(p, name): p.style = d.styles[ROLES[name]]
@@ -209,9 +211,9 @@ def main():
     d.core_properties.title = meta['TitleRu']; d.core_properties.author = names
     d.save(out); print('Word:', out)
     if a.pdf:
-        pdf = out.with_suffix('.pdf'); q = lambda x: str(x).replace("'", "''")
-        cmd = f"$ErrorActionPreference='Stop'; $w=New-Object -ComObject Word.Application; $w.Visible=$false; try {{ $x=$w.Documents.Open('{q(out)}',$false,$true); $x.ExportAsFixedFormat('{q(pdf)}',17); 'Страниц: '+$x.ComputeStatistics(2); $x.Close(0) }} finally {{ $w.Quit() }}"
-        subprocess.run(['powershell', '-NoProfile', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8; ' + cmd], check=True); print('PDF:', pdf)
+        pdf = out.with_suffix('.pdf')  # пути идут через окружение, а не в текст команды
+        cmd = "$ErrorActionPreference='Stop'; $w=New-Object -ComObject Word.Application; $w.Visible=$false; try { $x=$w.Documents.Open($env:DOCX_IN,$false,$true); $x.ExportAsFixedFormat($env:PDF_OUT,17); 'Страниц: '+$x.ComputeStatistics(2); $x.Close(0) } finally { $w.Quit() }"
+        subprocess.run(['powershell', '-NoProfile', '-Command', '[Console]::OutputEncoding=[Text.Encoding]::UTF8; ' + cmd], check=True, env={**os.environ, 'DOCX_IN': str(out), 'PDF_OUT': str(pdf)}); print('PDF:', pdf)
 
 
 if __name__ == '__main__': sys.stdout.reconfigure(encoding='utf-8'); main()

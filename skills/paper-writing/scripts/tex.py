@@ -7,12 +7,20 @@ def strip_comments(s):
     return re.sub(r'(?<!\\)%.*', '', s)
 
 
+def inside(root, name):
+    """Путь внутри папки статьи: чужой .tex не должен вставить в документ файл с диска."""
+    p = (Path(root) / name).resolve()
+    if not p.is_relative_to(Path(root).resolve()): sys.exit(f'файл вне папки статьи: {name}')
+    return p
+
+
 def flatten(path, root=None):
-    path = Path(path); root = root or path.parent
+    path = Path(path); root = (root or path.parent).resolve()
     s = strip_comments(path.read_text('utf-8'))
     def sub(m):
-        p = root / m[1]
+        p = inside(root, m[1])
         if not p.suffix: p = p.with_suffix('.tex')
+        if p.suffix != '.tex': sys.exit(f'\\input берёт только .tex: {m[1]}')
         if not p.exists(): sys.exit(f'нет файла {p}')
         return flatten(p, root)
     return re.sub(r'\\input\{([^}]+)\}', sub, s)

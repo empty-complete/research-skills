@@ -18,13 +18,13 @@
  },
  "skills": {
   "autoresearch": {
-   "version": 1,
+   "version": 2,
    "accepted": "2026-12-24",
-   "why": "первая принятая версия после испытаний",
+   "why": "поиск сверяется с amemo; скрипты сборки не читают файлы вне папки статьи",
    "files": {
     "rules.md": "ec57ac74ce837d2a",
-    "scripts/lit.py": "29a168b74c982180",
-    "SKILL.md": "da26fbd0908b1dd3",
+    "scripts/lit.py": "ed19d0f747e9d313",
+    "SKILL.md": "43d7c846b8eda0b0",
     "sources.md": "1eb33e575a53fbc4"
    }
   },
@@ -50,19 +50,19 @@
    }
   },
   "paper-writing": {
-   "version": 1,
+   "version": 2,
    "accepted": "2026-12-24",
-   "why": "первая принятая версия после испытаний",
+   "why": "поиск сверяется с amemo; скрипты сборки не читают файлы вне папки статьи",
    "files": {
     "format.md": "5d44990504af03a4",
     "plan.md": "3de09e95efe0da43",
     "rules.md": "d41fd88cedeee206",
-    "scripts/build_docx.py": "a04433494cef50a7",
+    "scripts/build_docx.py": "49cf926686874c51",
     "scripts/check_paper.py": "7e026a9e56fccc1e",
     "scripts/docx_edits.py": "52c345fb5d03c1c4",
-    "scripts/journal.py": "7c5549c978769a2e",
+    "scripts/journal.py": "775329af3e37fc8d",
     "scripts/overleaf_zip.py": "c06cdf1a40c7f16f",
-    "scripts/tex.py": "16e911a4c48511d1",
+    "scripts/tex.py": "9f5e11ad6e1065e0",
     "SKILL.md": "2114741f69cfb394",
     "template/figures/error.png": "56f83018dfe60a29",
     "template/main.tex": "80132e94d0c0e4c2",
