@@ -1,0 +1,16 @@
+% Статья. Журнал меняется заменой journal.sty, текст остаётся тем же.
+% Overleaf: загрузить папку архивом, компилятор XeLaTeX. Word: scripts/build_docx.py.
+\documentclass[12pt,a4paper,twoside]{article}
+\input{meta}
+\usepackage{journal}
+\begin{document}
+\FrontMatter
+\input{sections/introduction}
+\input{sections/method}
+\input{sections/results}
+\input{sections/conclusion}
+\appendix
+\input{sections/appendix}
+\input{refs}
+\EnglishReferences{refs_en}
+\end{document}

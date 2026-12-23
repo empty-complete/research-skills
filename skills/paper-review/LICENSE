@@ -1,0 +1,8 @@
+paper-review is an adaptation of ToughAIPaperReviewer by Alexander Korotin
+https://github.com/iamalexkorotin/ToughAIPaperReviewer (commit 04adaed)
+
+Licensed under Creative Commons Attribution-NonCommercial 4.0 International
+https://creativecommons.org/licenses/by-nc/4.0/
+
+Changes: five reviewers instead of eight, an added opponent stage, questions
+rewritten for numerical and experimental mechanics and acoustics, text in Russian.

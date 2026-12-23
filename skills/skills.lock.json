@@ -1,0 +1,101 @@
+{
+ "sources": {
+  "ToughAIPaperReviewer": {
+   "url": "https://github.com/iamalexkorotin/ToughAIPaperReviewer",
+   "commit": "04adaed",
+   "license": "CC BY-NC 4.0"
+  },
+  "ResearcherOS": {
+   "url": "https://github.com/CognitiveAISystems/ResearcherOS",
+   "commit": "2d8dd23",
+   "license": "не указана: взяты идеи, не тексты"
+  },
+  "OSA": {
+   "url": "https://github.com/aimclub/OSA",
+   "commit": "c40dde6d6d27878a44324a9e607947733bfe0fe9",
+   "license": "BSD-3-Clause"
+  }
+ },
+ "skills": {
+  "autoresearch": {
+   "version": 1,
+   "accepted": "2026-12-24",
+   "why": "первая принятая версия после испытаний",
+   "files": {
+    "rules.md": "ec57ac74ce837d2a",
+    "scripts/lit.py": "29a168b74c982180",
+    "SKILL.md": "da26fbd0908b1dd3",
+    "sources.md": "1eb33e575a53fbc4"
+   }
+  },
+  "check-claims": {
+   "version": 2,
+   "accepted": "2026-12-24",
+   "why": "пример правила CC-02 обобщён",
+   "files": {
+    "rules.md": "caafaf5a870352b8",
+    "SKILL.md": "e16ceb41bce05e18"
+   }
+  },
+  "paper-review": {
+   "version": 1,
+   "accepted": "2026-12-24",
+   "why": "первая принятая версия после испытаний",
+   "files": {
+    "LICENSE": "b491e3730566885c",
+    "rules.md": "353a87c6331520ce",
+    "scripts/build_report.py": "56bd81f438f101e8",
+    "SKILL.md": "0dabc7afc042fa4d",
+    "venues/README.md": "3d20bc26b30abaf3"
+   }
+  },
+  "paper-writing": {
+   "version": 1,
+   "accepted": "2026-12-24",
+   "why": "первая принятая версия после испытаний",
+   "files": {
+    "format.md": "5d44990504af03a4",
+    "plan.md": "3de09e95efe0da43",
+    "rules.md": "d41fd88cedeee206",
+    "scripts/build_docx.py": "a04433494cef50a7",
+    "scripts/check_paper.py": "7e026a9e56fccc1e",
+    "scripts/docx_edits.py": "52c345fb5d03c1c4",
+    "scripts/journal.py": "7c5549c978769a2e",
+    "scripts/overleaf_zip.py": "c06cdf1a40c7f16f",
+    "scripts/tex.py": "16e911a4c48511d1",
+    "SKILL.md": "2114741f69cfb394",
+    "template/figures/error.png": "56f83018dfe60a29",
+    "template/main.tex": "80132e94d0c0e4c2",
+    "template/meta.tex": "c7be4a4d152005c5",
+    "template/numbers.csv": "c3efc662e0ece27f",
+    "template/refs.tex": "98dd36e0a7ef5bd3",
+    "template/refs_en.tex": "7cf0b94ff84f42f3",
+    "template/sections/appendix.tex": "f13bedc917419b65",
+    "template/sections/conclusion.tex": "f7a3631a4b7b4dce",
+    "template/sections/introduction.tex": "a54681af9e590a38",
+    "template/sections/method.tex": "e3e590292b086018",
+    "template/sections/results.tex": "8674d5e4d3b048b5",
+    "template/sources.csv": "2f37691b607978cc",
+    "text.md": "b16db8aa1693d097"
+   }
+  },
+  "paper-reply": {
+   "version": 1,
+   "accepted": "2026-12-24",
+   "why": "первая принятая версия после испытаний",
+   "files": {
+    "rules.md": "c7031eba6167819d",
+    "scripts/check_reply.py": "dea89251e5e73958",
+    "SKILL.md": "88ce1dbc1bcd0f87"
+   }
+  },
+  "research": {
+   "version": 1,
+   "accepted": "2026-12-24",
+   "why": "первая принятая версия после испытаний",
+   "files": {
+    "SKILL.md": "6077fda94ce4eb48"
+   }
+  }
+ }
+}

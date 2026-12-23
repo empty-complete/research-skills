@@ -1,0 +1,342 @@
+{
+ "name": "Noise Theory and Practice",
+ "source": "https://noisetp.com/ru/submit-an-article/ ; ntp_design_rus2026.docx, ntp_template_rus2026.docx",
+ "checked": "2026-12-24",
+ "note": "Письменные правила журнала (ntp_design) главнее образца (ntp_template). В образце есть отступления, их не повторяем: шрифт Andalus в колонтитуле, 11 пт в таблице, формула сдвинута табуляцией. «Заключение» оформлено как heading1 (12/6 пт), «Введение» – heading_main (24/6), списки источников – heading_refs.",
+ "page": {
+  "width": 21,
+  "height": 29.7,
+  "left": 2.5,
+  "right": 2.5,
+  "top": 2.5,
+  "bottom": 2.5,
+  "header": 1.5,
+  "footer": 1.5
+ },
+ "roles": {
+  "body": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 0,
+   "after": 0
+  },
+  "heading_main": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": true,
+   "italic": false,
+   "align": "left",
+   "indent": 1.25,
+   "before": 24,
+   "after": 6,
+   "keep_next": true
+  },
+  "heading1": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": true,
+   "italic": false,
+   "align": "left",
+   "indent": 1.25,
+   "before": 12,
+   "after": 6,
+   "keep_next": true
+  },
+  "heading2": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": true,
+   "italic": false,
+   "align": "left",
+   "indent": 1.25,
+   "before": 12,
+   "after": 6,
+   "keep_next": true
+  },
+  "udc": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "left",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "title_ru": {
+   "font": "Times New Roman",
+   "size": 14,
+   "bold": true,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 6,
+   "after": 24
+  },
+  "authors_ru": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "affil_ru": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "abstract_head_ru": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": true,
+   "italic": false,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 24,
+   "after": 6,
+   "keep_next": true
+  },
+  "abstract_ru": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": false,
+   "italic": false,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 0,
+   "after": 0
+  },
+  "keywords_ru": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": false,
+   "italic": false,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 6,
+   "after": 24
+  },
+  "title_en": {
+   "font": "Times New Roman",
+   "size": 14,
+   "bold": true,
+   "italic": true,
+   "align": "center",
+   "indent": 0,
+   "before": 6,
+   "after": 24
+  },
+  "authors_en": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": true,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "affil_en": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": true,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "abstract_head_en": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": true,
+   "italic": true,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 24,
+   "after": 6,
+   "keep_next": true
+  },
+  "abstract_en": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": false,
+   "italic": true,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 0,
+   "after": 0
+  },
+  "keywords_en": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": false,
+   "italic": true,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 6,
+   "after": 24
+  },
+  "equation": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 6,
+   "after": 6
+  },
+  "where": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 0,
+   "after": 0
+  },
+  "figure": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 12,
+   "after": 12,
+   "keep_next": true
+  },
+  "caption_fig": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 14
+  },
+  "caption_tab": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "left",
+   "indent": 0,
+   "before": 14,
+   "after": 0,
+   "keep_next": true
+  },
+  "table": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": false,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "reference": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": false,
+   "align": "justify",
+   "indent": 1.25,
+   "before": 0,
+   "after": 0
+  },
+  "header_odd": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": false,
+   "italic": true,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "header_even": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": false,
+   "italic": true,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "footer": {
+   "font": "Times New Roman",
+   "size": 10,
+   "bold": false,
+   "italic": true,
+   "align": "left",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "page_number": {
+   "font": "Times New Roman",
+   "size": 14,
+   "bold": false,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 0,
+   "after": 0
+  },
+  "heading_refs": {
+   "font": "Times New Roman",
+   "size": 12,
+   "bold": true,
+   "italic": false,
+   "align": "center",
+   "indent": 0,
+   "before": 24,
+   "after": 6,
+   "keep_next": true
+  }
+ },
+ "text": {
+  "caption_dash": "—",
+  "header_odd": "NOISE Theory and Practice",
+  "cite": "[1], [3]-[5]"
+ },
+ "limits": {
+  "title_words": 14,
+  "title_chars": 140,
+  "abstract_words": [
+   100,
+   150
+  ],
+  "keywords": [
+   5,
+   7
+  ],
+  "pages": [
+   5,
+   15
+  ],
+  "min_sources": 5,
+  "fresh_share": 0.5,
+  "fresh_years": 5,
+  "self_share": 0.4,
+  "min_main_sections": 2
+ }
+}
