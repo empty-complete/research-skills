@@ -1,7 +1,7 @@
-"""Собирает отчёт ревью: build_report.py ПАПКА
-Берёт ПАПКА/issues.json и ПАПКА/work/*.md, пишет 01_Summary_Critical.md/.pdf, 02_Noncritical.md/.pdf, 03_Full_Report.md.
+"""Собирает отчёт ревью: build_report.py ПАПКА [--pdf]
+Берёт ПАПКА/issues.json и ПАПКА/work/*.md, пишет 01_Summary_Critical.md, 02_Noncritical.md, 03_Full_Report.md. С --pdf первые два ещё и в PDF.
 issues.json: {"paper","version","date","partial":bool,"scope","limits":[..],"tough":[..до 5..],"issues":[{"id","domain","severity","state","confidence","title",
-"where","problem","evidence","impact","fix","closed_when","new":bool,"card" (необязательно: короткий текст для PDF),"history"}]}
+"where","problem","evidence","impact","fix","closed_when","new":bool,"card" (необязательно: короткий текст карточки),"history"}]}
 """
 import html,json,re,sys
 from pathlib import Path
@@ -68,13 +68,14 @@ def pdf(md,out):
     st=pymupdf.Story(html=''.join(H),user_css=css); w=pymupdf.DocumentWriter(str(out)); box=pymupdf.paper_rect('a4'); more=1
     while more: dev=w.begin_page(box); more,_=st.place(box+(50,50,-50,-50)); st.draw(dev); w.end_page()
     w.close()
-def main(d):
+def main(d,want_pdf):
     R=json.loads((d/'issues.json').read_text('utf-8')); check(R); op=lambda s:(lambda i:i['state']=='open' and i['severity']==s)
     a=head(R,'Сводка и критические замечания')+summary(R)+['# Критические замечания','']+by(R,op('critical'),False,'Критических замечаний в проверенном объёме нет.')
     b=head(R,'Некритические замечания')+by(R,op('noncritical'),False,'Некритических замечаний в проверенном объёме нет.')
     c=head(R,'Полный отчёт')+summary(R)+['# Открытые замечания','']+by(R,lambda i:i['state']=='open',True,'Нет.')+['# Вопросы, требующие проверки','']+by(R,lambda i:i['state']=='unverified',True,'Нет.')+['# Закрытые и снятые','']+by(R,lambda i:i['state'] in('resolved','accepted','dismissed'),True,'Нет.')+['# Подробные проверки','']
     for f in sorted((d/'work').glob('*.md')): c+=[f'## {f.stem}','',re.sub(r'^(#+) ',r'##\1 ',f.read_text('utf-8'),flags=re.M),'']
     for n,x in(('01_Summary_Critical',a),('02_Noncritical',b),('03_Full_Report',c)): (d/(n+'.md')).write_text('\n'.join(x),'utf-8')
-    for n,x in(('01_Summary_Critical',a),('02_Noncritical',b)): pdf('\n'.join(x),d/(n+'.pdf'))
+    if want_pdf:
+      for n,x in(('01_Summary_Critical',a),('02_Noncritical',b)): pdf('\n'.join(x),d/(n+'.pdf'))
     print('замечаний',len(R['issues']),'->',d)
-if __name__=='__main__': main(Path(sys.argv[1]))
+if __name__=='__main__': A=sys.argv[1:]; main(Path(next(x for x in A if x!='--pdf')),'--pdf' in A)

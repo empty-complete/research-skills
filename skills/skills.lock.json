@@ -38,14 +38,14 @@
    }
   },
   "paper-review": {
-   "version": 1,
+   "version": 2,
    "accepted": "2026-12-24",
-   "why": "первая принятая версия после испытаний",
+   "why": "отчёт ревью в MD, PDF по просьбе",
    "files": {
     "LICENSE": "b491e3730566885c",
     "rules.md": "353a87c6331520ce",
-    "scripts/build_report.py": "56bd81f438f101e8",
-    "SKILL.md": "0dabc7afc042fa4d",
+    "scripts/build_report.py": "7269bf511d714fe3",
+    "SKILL.md": "ad5cbd3f73c0e0cd",
     "venues/README.md": "3d20bc26b30abaf3"
    }
   },
